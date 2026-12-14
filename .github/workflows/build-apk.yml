@@ -33,10 +33,10 @@ jobs:
 
       - name: Build Vite & Prepare Capacitor
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Pharma Nova" "com.pharmanova.app" --web-dir dist
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+          npx cap init "MyPharma" "com.mypharma.app" --web-dir dist
           npx cap add android
           npx cap sync android
 
@@ -49,5 +49,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Pharma-Nova-APK
+          name: MyPharma-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
